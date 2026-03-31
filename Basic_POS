@@ -1,0 +1,81 @@
+#POS_System.py
+#This program is a simple Point of Sale (POS) system that runs in the command line.
+#It allows the user to add products, remove products, and view a total.
+#All products are stored in a list as tuples (name, price).
+#The program uses a sentinel value ("q") to stop the program.
+
+#List to store products
+items = []
+
+#Function to add an item
+def add_item():
+    #Get product name from the user
+    name = input("Enter product name: ")
+    
+    #Get product price and ensure it is a float
+    try:
+        price = float(input("Enter price (e.g. 50.00): R"))
+        items.append((name, price))  #Add tuple to list
+        print(f"{name} has been added.")
+    except:
+        print("Invalid price.")
+
+#Function to remove an item
+def remove_item():
+    name = input("Which item would you like to remove? ")
+
+    #Loop through items to find a match
+    for item in items:
+        if item[0].lower() == name.lower():
+            items.remove(item)
+            print(f"{name} has been removed.")
+            return
+    
+    print("Item not found.")
+
+#Function to display all items and total
+def display_items():
+    total = 0
+
+    #Check if there are items
+    if len(items) == 0:
+        print("No items in the list.")
+        return
+
+    print("\nProducts:")
+    
+    #Loop through each item
+    for name, price in items:
+        print(f"{name} \tR{price:.2f}")
+        total += price  #Add to total
+
+    print("---------------")
+    print(f"Total \tR{total:.2f}")
+
+#Main program loop
+def main():
+    while True:
+        print("\n=== POS MENU ===")
+        print("1. Add item")
+        print("2. Remove item")
+        print("3. Display items")
+        print("q. Exit")
+
+        choice = input("Choose an option: ").lower()
+
+        #Sentinel value to stop the loop
+        if choice == "q":
+            print("Program closed.")
+            break
+
+        elif choice == "1":
+            add_item()
+        elif choice == "2":
+            remove_item()
+        elif choice == "3":
+            display_items()
+        else:
+            print("Invalid option.")
+
+#Start the program
+main()
